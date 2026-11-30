@@ -34,6 +34,15 @@ curl -s -X POST http://localhost:8000/api/transactions \
 
 The second call returns `category: "subscriptions"`.
 
+Upload a statement for that account. Columns are `date`, `amount`, `merchant`, `description`, and `external_id`. A row whose `external_id` is already stored for the account is skipped. New rows are categorized the same way as a single transaction.
+
+```bash
+curl -s -X POST http://localhost:8000/api/accounts/1/import \
+  -F 'file=@statement.csv'
+```
+
+`date` may be `YYYY-MM-DD` or `MM/DD/YYYY`. Amounts may include `$`, commas, or accounting parentheses. The response counts `inserted` and `skipped` rows, and lists any row that could not be read.
+
 ## Tests
 
 ```bash

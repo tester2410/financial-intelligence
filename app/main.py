@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.api import accounts, health, transactions
+from app.api import accounts, health, imports, transactions
 from app.db import create_engine_and_session, init_db
 
 
@@ -16,5 +16,6 @@ def create_app(database_url: str | None = None) -> FastAPI:
     app.state.session_factory = session_factory
     app.include_router(health.router)
     app.include_router(accounts.router, prefix="/api")
+    app.include_router(imports.router, prefix="/api")
     app.include_router(transactions.router, prefix="/api")
     return app

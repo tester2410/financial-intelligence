@@ -33,6 +33,17 @@ class TransactionCreate(BaseModel):
     external_id: str | None = Field(default=None, max_length=120)
 
 
+class ImportRowError(BaseModel):
+    row: int
+    detail: str
+
+
+class ImportResult(BaseModel):
+    inserted: int
+    skipped: int
+    errors: list[ImportRowError]
+
+
 class TransactionRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

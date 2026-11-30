@@ -4,15 +4,7 @@ from decimal import Decimal
 import pytest
 from fastapi.testclient import TestClient
 
-from app.main import create_app
 from app.services.categorizer import categorize
-
-
-@pytest.fixture()
-def client():
-    app = create_app("sqlite+pysqlite:///:memory:")
-    with TestClient(app) as test_client:
-        yield test_client
 
 
 def test_health(client: TestClient):
